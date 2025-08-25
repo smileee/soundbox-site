@@ -63,7 +63,7 @@ export async function generateStaticParams() {
 }
 
 export default async function Product({ params }) {
-  const { slug } = await params;
+  const { slug } = params;
   const product = getProductBySlug(slug);
   
   if (!product || !product.variants) return notFound();
@@ -74,7 +74,7 @@ export default async function Product({ params }) {
         className="relative w-full h-[50vh] min-h-[400px] max-h-[550px] bg-gray-800 bg-cover bg-center"
         style={{ backgroundImage: `url(${product.bannerBg})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
+        <div className="absolute inset-0" />
         <div className="relative z-10 h-full flex items-center">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 w-full flex justify-between items-center">
                 <div className="max-w-md">

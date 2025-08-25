@@ -1,13 +1,15 @@
-import Link from 'next/link';
-import { getProductSlugs } from '@/lib/products';
-import { IconArrowRight } from '@tabler/icons-react';
+import { getProductSlugs, getProductBySlug } from '@/lib/products';
+import Catalog from '@/components/Catalog';
 
 export default function Home() {
   const productSlugs = getProductSlugs();
+  const products = productSlugs
+    .map((slug) => getProductBySlug(slug))
+    .filter(Boolean);
 
   return (
     <div className="bg-white">
-      <div className="max-w-6xl mx-auto py-20 px-6 text-center">
+      <div className="max-w-6xl mx-auto py-16 px-6 text-center">
         <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight">
           Explore Nossos Produtos
         </h1>
@@ -15,25 +17,8 @@ export default function Home() {
           Qualidade e inovação em áudio profissional para todas as suas necessidades.
         </p>
       </div>
-
       <div className="max-w-6xl mx-auto pb-24 px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {productSlugs.map((slug) => (
-            <Link
-              key={slug}
-              href={`/${slug}`}
-              className="group block bg-gray-50 rounded-lg p-6 border border-gray-200 hover:border-blue-500 hover:shadow-xl transition-all duration-300"
-            >
-              <h2 className="text-xl font-bold text-gray-800 capitalize group-hover:text-blue-600 transition-colors">
-                {slug.replace(/-/g, ' ')}
-              </h2>
-              <div className="flex items-center justify-between mt-4">
-                <span className="text-blue-500 font-semibold">Ver detalhes</span>
-                <IconArrowRight className="w-5 h-5 text-blue-500 opacity-0 group-hover:opacity-100 transform -translate-x-4 group-hover:translate-x-0 transition-all duration-300" />
-              </div>
-            </Link>
-          ))}
-        </div>
+        <Catalog products={products} />
       </div>
     </div>
   );

@@ -18,21 +18,32 @@ export function getProductSlugs() {
 }
 
 export function getProductBySlug(slug) {
-  const fullPath = path.join(productsDir, `${slug}.md`);
-  if (!fs.existsSync(fullPath)) {
-    return null;
+  try {
+    const fullPath = path.join(productsDir, `${slug}.md`);
+    if (!fs.existsSync(fullPath)) {
+      return null;
+    }
+    const fileContents = fs.readFileSync(fullPath, 'utf8');
+    const { data, content } = matter(fileContents);
+
+    const processedContent = remark()
+      .use(html)
+      .processSync(content || '');
+    const contentHtml = processedContent.toString();
+
+    return {
+      slug,
+      contentHtml,
+      ...data,
+    };
+  } catch (error) {
+    // Fail-safe: log and return a minimal object so pages don't crash
+    console.error(`Failed to parse product slug: ${slug}`, error);
+    return {
+      slug,
+      title: slug,
+      bannerCover: '/products/PLACEHOLDER/placeholder.webp',
+      contentHtml: '',
+    };
   }
-  const fileContents = fs.readFileSync(fullPath, 'utf8');
-  const { data, content } = matter(fileContents);
-
-  const processedContent = remark()
-    .use(html)
-    .processSync(content || '');
-  const contentHtml = processedContent.toString();
-
-  return {
-    slug,
-    contentHtml,
-    ...data,
-  };
 }

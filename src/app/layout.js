@@ -3,7 +3,6 @@ import Menu from "@/components/Menu";
 import Footer from "@/components/Footer";
 import Image from "next/image";
 import Link from "next/link";
-import { getMenu } from "@/lib/menu";
 
 export const metadata = {
   title: "Soundbox - Qualidade em Áudio Profissional",
@@ -11,8 +10,6 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  const menuLinks = getMenu();
-
   return (
     <html lang="pt-BR">
       <body className="bg-gray-100 font-sans text-gray-800">
@@ -27,7 +24,7 @@ export default function RootLayout({ children }) {
                     priority
                 />
                 </Link>
-                <Menu links={menuLinks} />
+                <Menu />
             </div>
         </header>
         <main>{children}</main>
